@@ -19,15 +19,19 @@ app. Where the two disagree badly, that disagreement is the honest error bar and
 is surfaced rather than averaged away.
 """
 
-# Reviews per copy sold, by release year. Falling, because reviewing got normal.
-# These are the community's consensus ranges, not measurements of anything.
+# Copies sold per review, by release year. Fell until about 2020, when Steam's
+# October 2019 review-prompt change took hold; these are the community's
+# consensus figures, not measurements. The old 25 for 2024+ was dropped on
+# 2026-11-27 (notes/audit-2026-11-27.md): the post-2020 evidence says about 30,
+# including the only 2024-25 hits with Steam-only sales (36 and 38).
+# Measured against GameDiscoverCo's 2022 survey, every era sits below the real
+# median, so estimates run low (median estimate/real 0.81).
 MULTIPLIER_BY_ERA = (
     (2013, 70.0),
     (2016, 55.0),
     (2019, 45.0),
     (2021, 35.0),
-    (2023, 30.0),
-    (9999, 25.0),
+    (9999, 30.0),
 )
 
 # How much of list price a copy actually earns over a lifetime: launch discounts,
@@ -48,7 +52,7 @@ def review_multiplier(year):
     for cutoff, multiplier in MULTIPLIER_BY_ERA:
         if year <= cutoff:
             return multiplier
-    return 25.0
+    return 30.0
 
 
 def estimate_sales(reviews, year):

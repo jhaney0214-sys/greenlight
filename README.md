@@ -188,7 +188,7 @@ ten minutes; the same run again is instant.
 Steam publishes review counts and nothing else, so:
 
 ```
-copies  ≈ reviews × era multiplier (70 in 2013 falling to 25 today)
+copies  ≈ reviews × era multiplier (70 in 2013 falling to 30 since 2022)
 revenue ≈ copies × price × 0.62 effective price × 0.62 after Steam's cut and tax
 ```
 
@@ -354,17 +354,20 @@ tools/validate.py      the copies estimate against 193 games whose real sales ar
   is probably understated. Under 30 reviews the estimate ran 21% high and a
   quarter of those games sold a third of it or less.
   Limits of the check: the survey is developers who answered a newsletter,
-  it ends in 2022, and the multiplier used for 2024 and later (25) is outside
-  it.
-  **Copies to dollars is still unchecked, and on 2026-10-13 no public data
-  was found to check it with.** The survey has no prices, and two searches
-  for a set of games with units, gross and price together found none. What
-  exists is other calculators' own assumptions: structural deductions (tax
-  and refunds, regional prices about a fifth under the US price, Steam's 30%)
-  that put a developer's take at 41 to 55 percent of list price a copy. The
-  two 0.62 factors here come to 38 percent, a little under that range, so if
-  those calculators are right the dollar figures run low, not high. That is
-  one unmeasured number set beside others, and it is not a check.
+  it ends in 2022. Games from 2024 on used 25 until 2026-11-27, when that step
+  was dropped for 30: a November 2026 test of games with reported PC/Steam
+  sales found a median of 29 copies per review, and the two 2024-25 hits in it
+  came out at 36 and 38 (`notes/audit-2026-11-27.md`). That is still hits, not
+  a survey.
+  **Copies to dollars was checked on 2026-11-27, on three games only.** Peglin,
+  Ravenous Devils and Starcom: Nexus published units and Steam gross together.
+  Steam collected 0.64 to 0.79 of list price a copy (0.62 assumed), and
+  GameDiscoverCo's worked gross-to-net is 0.58, with 0.60 to 0.61 in Starcom's own
+  figures (0.62 assumed). So the first factor runs low and the second a
+  little high. The product a developer keeps, 38 percent of list here, came to
+  38 to 48 percent in the checked games, so dollar figures sit at the low end
+  of what they found, not above it. Three games is a spot check, not a
+  calibration.
 - **Anything about eras.** `Military`, `War` and `Wargame` catch every period, so
   a "modern-military" niche is really "military, all eras" — it contains
   medieval and world-war titles. Fine as a comparison set for RTS buyers,
