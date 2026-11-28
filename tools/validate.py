@@ -81,7 +81,7 @@ def summary(games):
     if not games:
         return None
     ratio = errors(games)
-    low, high = 1 - revenue.MULTIPLIER_SPREAD, 1 + revenue.MULTIPLIER_SPREAD
+    low, high = revenue.RANGE_LOW, revenue.RANGE_HIGH
     # The real figure is inside the report's own range when
     # estimate * low <= real <= estimate * high.
     inside = sum(1 for r in ratio if 1 / high <= r <= 1 / low)
@@ -96,8 +96,8 @@ def summary(games):
 def interval(games, share=0.8):
     """(low, high): the factors on the estimate that held the real copies for
     `share` of these games, split evenly at each end. The report's own range
-    is 1 - MULTIPLIER_SPREAD to 1 + MULTIPLIER_SPREAD, and held 48% of the
-    survey (2026-10-13); this is the range the survey says would hold `share`."""
+    is RANGE_LOW to RANGE_HIGH (a +-40% range until 2026-11-27, which held 48%
+    of the survey); this is the range the survey says would hold `share`."""
     real_over_estimate = sorted(1 / r for r in errors(games))
     if len(real_over_estimate) < 10:
         return None
@@ -161,15 +161,15 @@ def main(argv=None):
     games = parse(fetch(args.offline))
     print("GameDiscoverCo survey, October 2022: %d paid games with reviews and units"
           % len(games))
-    print("range = the report's own low-to-high, the estimate -%d%% to +%d%%"
-          % (100 * revenue.MULTIPLIER_SPREAD, 100 * revenue.MULTIPLIER_SPREAD))
+    print("range = the report's own low-to-high, %.2fx to %.2fx the estimate"
+          % (revenue.RANGE_LOW, revenue.RANGE_HIGH))
     print()
     print(report(games))
     print()
     print("The range that would have held %d%% of these games, as factors on the estimate"
           % (100 * args.share))
     print("(the report uses %.2f to %.2f):"
-          % (1 - revenue.MULTIPLIER_SPREAD, 1 + revenue.MULTIPLIER_SPREAD))
+          % (revenue.RANGE_LOW, revenue.RANGE_HIGH))
     for label, group in groups(games):
         found = interval(group, args.share)
         if found:

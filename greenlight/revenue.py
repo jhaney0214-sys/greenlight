@@ -41,8 +41,14 @@ EFFECTIVE_PRICE_FACTOR = 0.62
 # Steam takes 30% under 10M gross. Refunds, chargebacks and VAT take more.
 PLATFORM_AND_TAX_FACTOR = 0.62
 
-# The multiplier is uncertain by roughly this much either way.
-MULTIPLIER_SPREAD = 0.4
+# The range around a single game's copies, as factors on the estimate. Until
+# 2026-11-27 this was a symmetric +-40%, which held the real figure for only 48%
+# of GameDiscoverCo's 193-game 2022 survey. 0.6 to 2.5 is the range that held
+# 80% of that survey: lopsided upward, because the estimate runs low more often
+# than high. It is fitted in-sample on a newsletter survey that ends in 2022, so
+# read it as "about 80%", not a guarantee.
+RANGE_LOW = 0.6
+RANGE_HIGH = 2.5
 
 
 def review_multiplier(year):
@@ -60,7 +66,7 @@ def estimate_sales(reviews, year):
     if not reviews:
         return None
     mid = reviews * review_multiplier(year)
-    return (mid * (1 - MULTIPLIER_SPREAD), mid, mid * (1 + MULTIPLIER_SPREAD))
+    return (mid * RANGE_LOW, mid, mid * RANGE_HIGH)
 
 
 def owners_band(raw):

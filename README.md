@@ -347,9 +347,11 @@ tools/validate.py      the copies estimate against 193 games whose real sales ar
   low at the median. For games released 2020 to 2022 with under 1,000 reviews
   (90 games, the part of the survey most like a new indie release) the median
   estimate is 1% low, so a niche's median is about where the report puts it.
-  **A single game is another matter.** The report's low-to-high range, the
-  estimate minus and plus 40%, held the real figure for 48% of games; 71% were
-  within a factor of two. Games with 1,000 to 9,999 reviews sold about half
+  **A single game is another matter.** The low-to-high range kept with each
+  estimate was the estimate minus and plus 40% until 2026-11-27, and it held the
+  real figure for 48% of games; 71% were within a factor of two. It is now
+  0.6x to 2.5x the estimate, the range that held 80% of the survey (fitted on
+  the same games, so in-sample). Reports show only the middle figure. Games with 1,000 to 9,999 reviews sold about half
   again what is estimated (median estimate 33% low), so a niche's top quarter
   is probably understated. Under 30 reviews the estimate ran 21% high and a
   quarter of those games sold a third of it or less.

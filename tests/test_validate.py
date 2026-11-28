@@ -55,10 +55,10 @@ class Summary(unittest.TestCase):
         return (2022, "", 100, int(100 * revenue.review_multiplier(2022) * factor))
 
     def test_inside_the_range_means_the_real_figure_is_between_low_and_high(self):
-        spread = revenue.MULTIPLIER_SPREAD
-        s = validate.summary([self.game(1.0), self.game(1 - spread + 0.01),
-                              self.game(1 + spread - 0.01), self.game(1 + spread + 0.2),
-                              self.game(0.3)])
+        lo, hi = revenue.RANGE_LOW, revenue.RANGE_HIGH
+        s = validate.summary([self.game(1.0), self.game(lo + 0.01),
+                              self.game(hi - 0.01), self.game(hi + 0.2),
+                              self.game(lo - 0.3)])
         self.assertAlmostEqual(s["inside_range"], 3 / 5)
 
     def test_the_interval_holds_the_share_it_is_asked_for(self):
